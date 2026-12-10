@@ -730,6 +730,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .people-rail::-webkit-scrollbar{display:none}
 }
 
+/* ---------- credit: صاحب الموقع ---------- */
+.credit{
+  --credit-accent:var(--pink-2);
+  direction:ltr;unicode-bidi:isolate;
+  margin:20px auto 0;padding-top:14px;max-width:340px;
+  border-top:1px solid rgba(255,255,255,.12);
+  font-size:9px;font-weight:700;line-height:2;letter-spacing:.28em;
+  text-transform:uppercase;color:rgba(255,255,255,.48);text-align:center;
+}
+.credit a{
+  color:var(--credit-accent);
+  color:color-mix(in srgb,var(--credit-accent) 86%,#fff);
+  text-decoration:none;
+  display:inline-block;padding:9px 1px;margin:-9px -1px;
+  transition:color .2s ease;
+}
+.credit a:hover,.credit a:focus-visible{
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;outline:none;
+}
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -1036,6 +1055,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
       <span>اوه دوناتس — هنفرح قلبك</span>
       <span>فرع كفر الدوار · فرع دمنهور</span>
     </div>
+
+    <p class="credit"><span>Designed &amp; developed by</span> <a href="https://wa.me/201555380638" target="_blank" rel="noopener" aria-label="Tarek Hossam on WhatsApp">Tarek Hossam</a></p>
   </div>
 </footer>
 
