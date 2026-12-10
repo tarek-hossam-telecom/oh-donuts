@@ -1,0 +1,19 @@
+{
+  "name": "اوه دوناتس — OH! Donuts",
+  "short_name": "اوه دوناتس",
+  "description": "دوناتس وكرواسون ومشروبات في كفر الدوار — فاتحين 24 ساعة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b0a4a",
+  "theme_color": "#2b0a4a",
+  "categories": ["food", "shopping"],
+  "icons": [
+    { "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
