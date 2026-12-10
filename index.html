@@ -6,6 +6,7 @@
 <title>اوه دوناتس | OH! Donuts — دوناتس وكرواسون في كفر الدوار ودمنهور</title>
 <meta name="description" content="اوه دوناتس — دوناتس وكرواسون وحلويات ومشروبات. فرع كفر الدوار وفرع دمنهور. هنفرح قلبك.">
 <meta name="theme-color" content="#2b0a4a">
+<link rel="manifest" href="./manifest.json">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="اوه دوناتس | OH! Donuts">
@@ -1519,7 +1520,11 @@ window.OHD = {
 
     var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
       window.navigator.standalone === true;
-    if (standalone) return;                     // مثبّت خلاص
+    var OH_FLAG = "oh-app-installed";
+    var ohStored = false;
+    try { ohStored = localStorage.getItem(OH_FLAG) === "1"; } catch (e) {}
+    if (standalone) { try { localStorage.setItem(OH_FLAG, "1"); } catch (e) {} }
+    if (standalone || ohStored) { bar.hidden = true; if (sheet) sheet.hidden = true; return; }
 
     var ua = navigator.userAgent || "";
     var isIOS = /iPad|iPhone|iPod/.test(ua) ||
@@ -1550,7 +1555,13 @@ window.OHD = {
       maybeShow();
     });
 
-    window.addEventListener("appinstalled", function () { deferred = null; ready = false; hide(); });
+    window.addEventListener("appinstalled", function () {
+      deferred = null; ready = false;
+      try { localStorage.setItem(OH_FLAG, "1"); } catch (e) {}
+      hide();
+      if (sheet) sheet.hidden = true;
+      window.setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 500);
+    });
     window.addEventListener("scroll", maybeShow, { passive: true });
 
     if (isIOS) { ready = true; maybeShow(); }
@@ -1612,6 +1623,13 @@ window.OHD = {
   else boot();
 })();
 
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    try { navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(function () {}); } catch (e) {}
+  });
+}
 </script>
 </body>
 </html>
