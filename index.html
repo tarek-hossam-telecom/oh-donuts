@@ -749,6 +749,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .credit a:hover,.credit a:focus-visible{
   text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;outline:none;
 }
+/* زرار التثبيت ثابت تحت الشاشة، فنسيب مساحة تحته للكريدي */
+body:has(.install-bar.is-in) .credit{padding-bottom:56px}
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
