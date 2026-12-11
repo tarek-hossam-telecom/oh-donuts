@@ -1943,7 +1943,6 @@ window.SHOP_ORDER = {
 <script src="./order.js?v=36c4d2ef" defer></script>
 
 <style>
-#installBar,#installFab,.install-fab{display:none!important}
 </style>
 
 <link rel="stylesheet" href="./install.css">
@@ -1980,5 +1979,26 @@ window.SHOP_MENU = {
 };
 </script>
 <script src="./menu.js" defer></script>
+
+<script>
+/* لو المنيو ما اتبنيش لأي سبب، العميل يشوف رسالة وزرار تحديث — مش شاشة فاضية. */
+(function () {
+  function check() {
+    var body = document.getElementById("menuBody");
+    if (!body) return;
+    if (body.querySelector("section.cat")) return;
+    if (body.querySelector(".menu-fail")) return;
+    var box = document.createElement("div");
+    box.className = "menu-fail";
+    box.innerHTML = '<p>المنيو مش راضي يظهر دلوقتي.</p>' +
+      '<p class="menu-fail__s">جرّب تحديث الصفحة، أو اطلب على التليفون.</p>' +
+      '<button type="button" class="menu-fail__b">حدّث الصفحة</button>';
+    box.querySelector("button").addEventListener("click", function () { location.reload(); });
+    body.appendChild(box);
+  }
+  window.addEventListener("load", function () { setTimeout(check, 1500); });
+  window.addEventListener("shop:menu", function () { setTimeout(check, 800); });
+})();
+</script>
 </body>
 </html>
