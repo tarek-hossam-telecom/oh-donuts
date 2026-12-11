@@ -756,6 +756,8 @@ body:has(.install-bar.is-in) .credit{padding-bottom:56px}
 .preview::before{content:"◦";margin-inline-end:6px;color:var(--pink)}
 
 .menu-fail{padding:26px 18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+/* المنيو بيترسم بعد التحميل، فحركة الظهور كانت بتسيبه مخفي. القاعدة دي تضمن إنه يبان دايمًا. */
+#menuBody .cat{opacity:1!important;transform:none!important}
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -1999,6 +2001,13 @@ window.SHOP_MENU = {
   window.addEventListener("load", function () { setTimeout(check, 1500); });
   window.addEventListener("shop:menu", function () { setTimeout(check, 800); });
 })();
+</script>
+<script>
+window.addEventListener('shop:menu', function () {
+  setTimeout(function () {
+    document.querySelectorAll('#menuBody .cat').forEach(function (el) { el.classList.add('in'); });
+  }, 60);
+});
 </script>
 </body>
 </html>
