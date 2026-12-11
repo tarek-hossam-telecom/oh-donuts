@@ -602,6 +602,16 @@
     setTimeout(function () { scan(); if (ui.searchApply) ui.searchApply(); }, 600);
   }
 
+  // the menu can be re-rendered from menu.json after boot; put search and thumbs back
+  window.addEventListener("shop:menu", function () {
+    if (CFG.search && !doc.querySelector(".oo-search__i")) {
+      var old = doc.querySelector(".oo-search");
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+      buildSearch();
+    }
+    scan();
+  });
+
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
