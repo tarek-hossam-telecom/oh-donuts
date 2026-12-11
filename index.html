@@ -754,6 +754,8 @@ body:has(.install-bar.is-in) .credit{padding-bottom:56px}
 
 .preview{margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.3px;color:rgba(255,255,255,.62)}
 .preview::before{content:"◦";margin-inline-end:6px;color:var(--pink)}
+
+.menu-fail{padding:26px 18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
 </style>
 <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -1417,6 +1419,7 @@ window.OHD = {
   }
 
   function buildMenu() {
+    window.__rebuildMenu = buildMenu;
     var body = $("#menuBody");
     var rail = $("#rail");
     if (!body || !rail) return;
@@ -1925,7 +1928,7 @@ if ("serviceWorker" in navigator) {
 window.SHOP_ORDER = {
   site: "oh-donuts", name: "اوه دوناتس", nameEn: "OH! DONUTS", prefix: "OD",
   currency: "جنيه", whatsapp: "201211664420", phone: "01211664420",
-  askAddress: true, search: true, menu: "#menuBody", itemContainer: "ul", accent: "#e6357f",
+  askAddress: true, search: true, menu: "#menuBody", itemContainer: "ul", accent: "#e6357f", thumbs: true,
   nameSelector: ".item__name", priceSelector: ".item__price",
   branches: [ { name: "فرع كفر الدوار" }, { name: "فرع دمنهور" } ],
   soldOut: [],
@@ -1946,5 +1949,36 @@ window.SHOP_ORDER = {
 <link rel="stylesheet" href="./install.css">
 <script>window.SHOP_INSTALL = { site: "oh-donuts" };</script>
 <script src="./install.js" defer></script>
+
+<script>
+/* المنيو نفسه في menu.json — بنغذّي بيه باني المنيو بتاع الصفحة نفسه، عشان الشكل يفضل زي ما هو. */
+window.SHOP_MENU = {
+  src: "menu.json",
+  apply: function (data) {
+    var menu = (data.sections || []).map(function (sec) {
+      return {
+        id: sec.id, name: sec.title, en: sec.en || "",
+        items: (sec.items || []).map(function (it) {
+          var o = { n: it.name };
+          if (it.sizes && it.sizes.length) {
+            o.s = it.sizes[0].price;
+            if (it.sizes[1]) o.d = it.sizes[1].price;
+          } else { o.p = it.price; }
+          if (it.keywords) o.tag = it.keywords;
+          if (it.image) o.image = it.image;
+          if (it.soldOut) o.out = true;
+          return o;
+        })
+      };
+    });
+    window.OHD.menu = menu;
+    var body = document.getElementById("menuBody"), rail = document.getElementById("rail");
+    if (body) body.innerHTML = "";
+    if (rail) rail.innerHTML = "";
+    if (window.__rebuildMenu) window.__rebuildMenu();
+  }
+};
+</script>
+<script src="./menu.js" defer></script>
 </body>
 </html>
