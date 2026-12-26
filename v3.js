@@ -100,7 +100,7 @@
       var o = {
         sec: sec.id, secName: sec.name, name: it.name, sizes: sizes,
         key: sec.id + "::" + it.name, group: g, soldOut: !!it.soldOut,
-        photo: "" + photo + ".png",
+        photo: "" + ({n01:"card-donut",n03:"card-boxes",n07:"card-bakery",n09:"card-sweets",n11:"card-drinks"}[photo] || photo) + ".webp",
         tint: TINTS[(si + ii) % TINTS.length],
         desc: DESC[sec.id] || sec.name,
         variant: (ii + si) % 6
@@ -418,7 +418,12 @@
     var size = o.sizes[curSize] || o.sizes[0];
     var many = o.sizes.length > 1;
     V.prod.style.setProperty("--tint", o.tint);
-    $("#pimg").src = o.pin ? "" + o.pin : o.photo;
+    var pimg = $("#pimg");
+    pimg.style.display = "";
+    pimg.onerror = function () { this.style.display = "none"; };
+    pimg.onload = function () { this.style.display = ""; };
+    pimg.src = o.pin ? "" + o.pin : o.photo;
+
     $("#pimg").className = (o.pin && /^px_/.test(o.pin)) ? "pxp" : "";
     if ($("#pcat")) { $("#pcat").textContent = o.pin ? "" : "من قسم " + (o.secName || ""); $("#pcat").style.display = o.pin ? "none" : "block"; }
     $("#pname").textContent = o.name;
