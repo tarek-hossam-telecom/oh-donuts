@@ -100,7 +100,7 @@
       var o = {
         sec: sec.id, secName: sec.name, name: it.name, sizes: sizes,
         key: sec.id + "::" + it.name, group: g, soldOut: !!it.soldOut,
-        photo: "media/" + photo + ".png",
+        photo: "",
         tint: TINTS[(si + ii) % TINTS.length],
         desc: DESC[sec.id] || sec.name,
         variant: (ii + si) % 6
@@ -114,7 +114,7 @@
 
   /* photos identified one by one: an item gets a photo only when that photo
      plainly shows it and no other item on the menu can be it. */
-  var PINS = {"ring::جليز": "p_g12.png", "cinnamon::كلاسيك": "p_570aa2d64bb4.png", "muffin::شوكلت": "p_g11.png", "hotcoffee::لاتيه": "p_g22.png", "croissant::سادة": "p_croissant.png", "bomb::باستري جليز": "px_bomb_7.webp", "bomb::باستري كريم": "px_bomb_8.webp", "bomb::ميلك شوكلت": "px_bomb_10.webp", "bomb::دبل": "px_bomb_11.webp", "lychee::كلاسيك": "px_lychee_12.webp", "boxes::بومب بوكس 4 قطع": "px_boxes_13.webp", "croissant::جبنة": "px_croissant_18.webp", "croissant::اوريو": "px_croissant_20.webp", "croissant::نوتيلا": "px_croissant_21.webp", "croissant::فراولة": "px_croissant_23.webp", "croissant::كيندر": "px_croissant_24.webp", "croissant::بستاشيو": "px_croissant_25.webp", "croissant::دبل": "px_croissant_26.webp", "cinnamon::شيكولاتة": "px_cinnamon_27.webp", "cinnamon::كراميل": "px_cinnamon_28.webp", "cookies::كلاسيك": "px_cookies_29.webp", "cookies::شوكلت": "px_cookies_30.webp", "kunafabowl::بستاشيو": "px_kunafabowl_38.webp", "shake::فراولة": "px_shake_40.webp", "shake::اوريو": "px_shake_41.webp", "shake::نوتيلا": "px_shake_42.webp", "shake::اسبريسو": "px_shake_43.webp", "shake::فسدق": "px_shake_44.webp", "mojito::بلوبيري": "px_mojito_47.webp", "juice::برتقال": "px_juice_48.webp", "juice::مانجو": "px_juice_49.webp", "juice::ليمون بالنعناع": "px_juice_50.webp", "hotcoffee::ميكاتو": "px_hotcoffee_54.webp", "hotcoffee::كورتادو": "px_hotcoffee_55.webp", "hotcoffee::كابتشينو": "px_hotcoffee_57.webp", "hotcoffee::كارميل ميكاتو": "px_hotcoffee_59.webp", "hotcoffee::موكا": "px_hotcoffee_60.webp", "hotcoffee::اسبانش لاتيه": "px_hotcoffee_61.webp", "icedcoffee::امريكانو": "px_icedcoffee_62.webp", "icedcoffee::كابتشينو": "px_icedcoffee_64.webp", "icedcoffee::فلات وايت": "px_icedcoffee_65.webp", "frappe::اوة فرابيه كوكيز": "px_frappe_68.webp", "frappe::اوة فرابيه براونيز": "px_frappe_69.webp", "tea::احمر": "px_tea_72.webp", "tea::ايرلي جراي": "px_tea_73.webp", "tea::اخضر بالنعناع": "px_tea_74.webp", "extras::حليب": "px_extras_76.webp", "extras::شوكلت": "px_extras_77.webp", "extras::فراولة": "px_extras_78.webp", "extras::فليفر": "px_extras_79.webp", "extras::اسبريسو": "px_extras_80.webp", "extras::ايس كريم": "px_extras_83.webp", "extras::كيندر": "px_extras_84.webp"};
+  var PINS = {"ring::جليز": "p_g12.png", "cinnamon::كلاسيك": "p_570aa2d64bb4.png", "muffin::شوكلت": "p_g11.png", "hotcoffee::لاتيه": "p_g22.png", "bomb::باستري جليز": "px_bomb_7.webp", "bomb::باستري كريم": "px_bomb_8.webp", "bomb::ميلك شوكلت": "px_bomb_10.webp", "bomb::دبل": "px_bomb_11.webp", "lychee::كلاسيك": "px_lychee_12.webp", "boxes::بومب بوكس 4 قطع": "px_boxes_13.webp", "croissant::جبنة": "px_croissant_18.webp", "croissant::اوريو": "px_croissant_20.webp", "croissant::نوتيلا": "px_croissant_21.webp", "croissant::فراولة": "px_croissant_23.webp", "croissant::كيندر": "px_croissant_24.webp", "croissant::بستاشيو": "px_croissant_25.webp", "croissant::دبل": "px_croissant_26.webp", "cinnamon::شيكولاتة": "px_cinnamon_27.webp", "cinnamon::كراميل": "px_cinnamon_28.webp", "cookies::كلاسيك": "px_cookies_29.webp", "cookies::شوكلت": "px_cookies_30.webp", "kunafabowl::بستاشيو": "px_kunafabowl_38.webp", "shake::فراولة": "px_shake_40.webp", "shake::اوريو": "px_shake_41.webp", "shake::نوتيلا": "px_shake_42.webp", "shake::اسبريسو": "px_shake_43.webp", "shake::فسدق": "px_shake_44.webp", "mojito::بلوبيري": "px_mojito_47.webp", "juice::برتقال": "px_juice_48.webp", "juice::مانجو": "px_juice_49.webp", "juice::ليمون بالنعناع": "px_juice_50.webp", "hotcoffee::ميكاتو": "px_hotcoffee_54.webp", "hotcoffee::كورتادو": "px_hotcoffee_55.webp", "hotcoffee::كابتشينو": "px_hotcoffee_57.webp", "hotcoffee::كارميل ميكاتو": "px_hotcoffee_59.webp", "hotcoffee::موكا": "px_hotcoffee_60.webp", "hotcoffee::اسبانش لاتيه": "px_hotcoffee_61.webp", "icedcoffee::امريكانو": "px_icedcoffee_62.webp", "icedcoffee::كابتشينو": "px_icedcoffee_64.webp", "icedcoffee::فلات وايت": "px_icedcoffee_65.webp", "frappe::اوة فرابيه كوكيز": "px_frappe_68.webp", "frappe::اوة فرابيه براونيز": "px_frappe_69.webp", "tea::احمر": "px_tea_72.webp", "tea::ايرلي جراي": "px_tea_73.webp", "tea::اخضر بالنعناع": "px_tea_74.webp", "extras::حليب": "px_extras_76.webp", "extras::شوكلت": "px_extras_77.webp", "extras::فراولة": "px_extras_78.webp", "extras::فليفر": "px_extras_79.webp", "extras::اسبريسو": "px_extras_80.webp", "extras::ايس كريم": "px_extras_83.webp", "extras::كيندر": "px_extras_84.webp", "ring::سكر": "px2_01.webp", "ring::ميلك شوكلت": "px2_02.webp", "ring::وايت شوكلت اوريو": "px2_03.webp", "ring::كيندر": "px2_04.webp", "ring::فسدق": "px2_05.webp", "ring::نوتيلا": "px2_06.webp", "bomb::سنو فراولة": "px2_07.webp", "bomb::فسدق": "px2_08.webp", "croissant::باستري سنو": "px2_09.webp", "croissant::لوتس": "px2_10.webp", "croissant::سموكد تركي": "px2_11.webp", "croissant::بلوبيري": "px2_12.webp", "hotcoffee::اسبريسو": "px2_13.webp", "hotcoffee::فلات وايت": "px2_14.webp", "hotcoffee::امريكان": "px2_15.webp", "shake::فانيليا": "px2_16.webp", "icedcoffee::لاتيه": "px2_17.webp", "icedcoffee::موكا": "px2_18.webp", "icedcoffee::وايت موكا": "px2_19.webp", "icedcoffee::اسبانش لاتيه": "px2_20.webp", "frappe::كراميل": "px2_21.webp", "icecream::بولة": "px2_22.webp", "icecream::بولتين": "px2_23.webp", "icecream::3 بولات": "px2_24.webp", "kunafa::كلاسيك سكر": "px2_25.webp", "kunafa::مانجا": "px2_26.webp", "kunafa::فراولة": "px2_27.webp", "kunafabowl::لوتس": "px2_28.webp", "kunafabowl::روشيه": "px2_29.webp", "danish::باستري": "px2_30.webp", "profiterole::توفي": "px2_31.webp", "boxes::رينج بوكس 4 قطع": "px2_32.webp", "boxes::بومب بوكس 6 قطع": "px2_33.webp", "boxes::ميني بومب بوكس 12 قطعة": "px2_34.webp", "hotchoc::كلاسيك": "px2_35.webp", "kunafabowl::رافيلو": "px2_36.webp", "ring::لوتس": "px2_37.webp", "hotcoffee::وايت موكا": "px2_38.webp", "mojito::كلاسيك": "px2_39.webp", "ring::توفي كراميل": "px2_40.webp", "bomb::سنو نوتيلا": "px2_41.webp", "croissant::سادة": "px2_42.webp", "icedcoffee::ايس كراميل ميكاتو": "px2_43.webp", "extras::وينج كريم": "px2_44.webp", "frappe::كوفي فرابيه": "px2_45.webp", "juice2::كركديه": "px2_46.webp", "boxes::ميني بومب بوكس 6 قطع": "px2_47.webp", "boxes::رينج بوكس 6 قطع": "px2_48.webp", "danish::فراولة": "px2_49.webp", "extras::لوتس": "px2_50.webp", "kunafabowl::فراولة": "px2_51.webp", "boxmore::بوكس خليط عين جمل كراميل": "px2_52.webp", "shake::شوكلت": "px2_53.webp", "profiterole::وافل شوكليت": "px2_54.webp", "bomb::وايت شوكلت اوريو": "px2_55.webp", "extras::كراميل": "px2_56.webp", "shake::كراميل": "px2_57.webp", "danish::بلوبيري": "px2_61.webp", "profiterole::كيندر": "px2_62.webp", "bomb::توفي كراميل": "px2_63.webp", "lychee::فراولة": "px2_64.webp", "extras::مياه معدنية": "px2_65.webp", "extras::فسدق": "px2_66.webp", "bomb::باستري نوتيلا": "px2_67.webp", "kunafabowl::مانجا": "px2_68.webp", "profiterole::فسدق": "px2_69.webp", "extras::بلو بيري": "px2_70.webp", "frappe::جوز هند فراولة": "px2_71.webp", "boxmore::بوكس كلاسيك اسمر": "px2_72.webp", "boxmore::بوكس كلاسيك لايت": "px2_73.webp", "turkish::فرنساوي": "px2_74.webp", "bomb::سنو لوتس": "px2_75.webp", "frappe::بلوبيري": "px2_76.webp", "bomb::نوتيلا": "px2_77.webp", "bomb::سنو لوتس": "px2_78.webp", "shake::مانجو": "px2_79.webp", "lychee::مانجا": "px2_80.webp", "pate::جبنة وزعتر": "px2_81.webp", "hotchoc::ايطالي": "px2_82.webp"};
   ITEMS.forEach(function (o) { o.pin = PINS[o.key] || ""; });
 
   /* home groups */
@@ -345,7 +345,7 @@
       return '<button class="ocard" data-group="' + g.id + '" style="background:' + g.tint + '">' +
         '<span class="cn">' + esc(g.name) + '</span>' +
         '<span class="cc">' + num(g.items.length) + " صنف</span>" +
-        '<span class="cp"><img src="media/' + g.photo + '.png" alt=""></span></button>';
+        '<span class="cp"><img src="' + ({n01:"px_lychee_12.webp",n03:"px_bomb_11.webp",n07:"px_croissant_18.webp",n09:"px_cinnamon_27.webp",n11:"px_mojito_47.webp"}[g.photo] || g.photo) + '" alt=""></span></button>';
     }).join("");
     $("#odhomefoot").innerHTML = homeInfo();
   }
@@ -378,7 +378,7 @@
       return '<button class="gt stagger' + (o.pin ? " hasph" : "") + (i === 0 ? " feat" : "") + '" data-key="' + esc(o.key) + '" style="background:' + o.tint + '">' +
         '<span class="gn">' + esc(o.name) + "</span>" +
         '<span class="gp" style="color:' + deep(o.tint) + '">' + (many ? "من " : "") + jm(min) + "</span>" +
-        (o.pin ? '<span class="gi"><img class="' + (/^px_/.test(o.pin) ? "pxp" : "cut") + '" loading="lazy" decoding="async" src="media/' + o.pin + '" alt=""></span>' : "") +
+        (o.pin ? '<span class="gi"><img class="' + (/^(px_|px2_)/.test(o.pin) ? "pxp" : "cut") + '" loading="lazy" decoding="async" src="' + o.pin + '" alt=""></span>' : "") +
         '<span class="gplus ' + (q ? "has" : "") + '" data-key="' + esc(o.key) + '">' + (q > 1 ? q : "+") + "</span></button>";
     }).join("");
     $("#gfoot").innerHTML = infoBlock();
@@ -418,8 +418,15 @@
     var size = o.sizes[curSize] || o.sizes[0];
     var many = o.sizes.length > 1;
     V.prod.style.setProperty("--tint", o.tint);
-    $("#pimg").src = o.pin ? "media/" + o.pin : o.photo;
-    $("#pimg").className = (o.pin && /^px_/.test(o.pin)) ? "pxp" : "";
+    var pimg = $("#pimg");
+    pimg.style.display = "";
+    pimg.onerror = function () { this.style.display = "none"; };
+    pimg.onload = function () { this.style.display = ""; this.classList.toggle("lowres", this.naturalWidth > 0 && this.naturalWidth < 380); };
+    V.prod.classList.toggle("nophoto", !o.pin);
+    if (o.pin) { pimg.style.display = ""; pimg.src = o.pin; }
+    else { pimg.removeAttribute("src"); pimg.style.display = "none"; }
+
+    $("#pimg").className = (o.pin && /^(px_|px2_)/.test(o.pin)) ? "pxp" : "";
     if ($("#pcat")) { $("#pcat").textContent = o.pin ? "" : "من قسم " + (o.secName || ""); $("#pcat").style.display = o.pin ? "none" : "block"; }
     $("#pname").textContent = o.name;
     $("#pdesc").textContent = o.desc;
@@ -434,11 +441,11 @@
   }
 
   function renderRail(o) {
-    var list = SECT[o.sec].items;
+    var list = SECT[o.sec].items.filter(function (x) { return !!x.pin; });
     $("#prail").innerHTML = list.map(function (x) {
-      var inner = x.pin ? '<img src="media/' + x.pin + '" alt="">' : "<b>" + esc(String(x.name).trim().charAt(0)) + "</b>";
-      return '<button class="rt ' + (x.key === o.key ? "on" : "") + '" data-key="' + esc(x.key) + '">' + inner + "</button>";
+      return '<button class="rt ' + (x.key === o.key ? "on" : "") + '" data-key="' + esc(x.key) + '"><img src="' + x.pin + '" alt=""></button>';
     }).join("");
+    $("#prail").style.display = list.length ? "" : "none";
   }
 
   function renderLayers(o) {
@@ -542,10 +549,10 @@
       $("#clines").innerHTML = '<div class="cempty">لسه مفيش حاجة في الطلب.<br>اختار صنف ودوس «أضفه لطلبي».</div>';
       $("#cwa").classList.add("off");
       $("#ctotal").innerHTML = "0<small>ج.م</small>";
-      $("#cph").src = "media/g12.webp";
+      $("#cph").src = "g12.webp";
     } else {
       $("#clines").innerHTML = t.lines.map(function (l) {
-        return '<div class="cline"><span class="cth"><img src="' + l.item.photo + '" alt=""></span><div class="cn">' + esc(l.item.name) +
+        return '<div class="cline">' + (l.item.photo ? '<span class="cth"><img src="' + l.item.photo + '" alt=""></span>' : '') + '<div class="cn">' + esc(l.item.name) +
           (l.label ? "<small>" + esc(l.label) + "</small>" : "") + "</div>" +
           '<div class="qty"><button data-dec="' + esc(l.key) + '">−</button><span>' + l.qty + "</span>" +
           '<button data-inc="' + esc(l.key) + '">+</button></div>' +
@@ -553,7 +560,10 @@
       }).join("");
       $("#cwa").classList.remove("off");
       $("#ctotal").innerHTML = num(t.total) + "<small>الإجمالي · ج.م</small>";
-      $("#cph").src = t.lines[0].item.photo;
+      var ph = t.lines[0].item.photo || "g12.webp";
+      var cimg = $("#cph"); cimg.onerror = function () { this.style.visibility = "hidden"; };
+      cimg.onload = function () { this.style.visibility = ""; };
+      cimg.src = ph;
     }
     $("#cbr").innerHTML = branchChips();
     var href = t.lines.length ? waHref() : "";
@@ -589,7 +599,7 @@
     if (!list.length) { box.innerHTML = '<div class="sempty">مفيش حاجة بالاسم ده. جرّب كلمة تانية.</div>'; return; }
     box.innerHTML = list.slice(0, 40).map(function (o) {
       return '<button class="sr" data-key="' + esc(o.key) + '" style="background:' + o.tint + '">' +
-        '<span class="si"><img src="' + o.photo + '" alt=""></span>' +
+        '<span class="si">' + (o.photo ? '<img src="' + o.photo + '" alt="">' : '') + '</span>' +
         "<b>" + esc(o.name) + "</b><span>" + (o.sizes.length > 1 ? "من " : "") + jm(o.sizes[0].price) + "</span></button>";
     }).join("");
   }
