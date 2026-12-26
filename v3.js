@@ -100,7 +100,7 @@
       var o = {
         sec: sec.id, secName: sec.name, name: it.name, sizes: sizes,
         key: sec.id + "::" + it.name, group: g, soldOut: !!it.soldOut,
-        photo: "media/" + photo + ".png",
+        photo: "" + photo + ".png",
         tint: TINTS[(si + ii) % TINTS.length],
         desc: DESC[sec.id] || sec.name,
         variant: (ii + si) % 6
@@ -345,7 +345,7 @@
       return '<button class="ocard" data-group="' + g.id + '" style="background:' + g.tint + '">' +
         '<span class="cn">' + esc(g.name) + '</span>' +
         '<span class="cc">' + num(g.items.length) + " صنف</span>" +
-        '<span class="cp"><img src="media/' + g.photo + '.png" alt=""></span></button>';
+        '<span class="cp"><img src="' + g.photo + '.png" alt=""></span></button>';
     }).join("");
     $("#odhomefoot").innerHTML = homeInfo();
   }
@@ -378,7 +378,7 @@
       return '<button class="gt stagger' + (o.pin ? " hasph" : "") + (i === 0 ? " feat" : "") + '" data-key="' + esc(o.key) + '" style="background:' + o.tint + '">' +
         '<span class="gn">' + esc(o.name) + "</span>" +
         '<span class="gp" style="color:' + deep(o.tint) + '">' + (many ? "من " : "") + jm(min) + "</span>" +
-        (o.pin ? '<span class="gi"><img class="' + (/^px_/.test(o.pin) ? "pxp" : "cut") + '" loading="lazy" decoding="async" src="media/' + o.pin + '" alt=""></span>' : "") +
+        (o.pin ? '<span class="gi"><img class="' + (/^px_/.test(o.pin) ? "pxp" : "cut") + '" loading="lazy" decoding="async" src="' + o.pin + '" alt=""></span>' : "") +
         '<span class="gplus ' + (q ? "has" : "") + '" data-key="' + esc(o.key) + '">' + (q > 1 ? q : "+") + "</span></button>";
     }).join("");
     $("#gfoot").innerHTML = infoBlock();
@@ -418,7 +418,7 @@
     var size = o.sizes[curSize] || o.sizes[0];
     var many = o.sizes.length > 1;
     V.prod.style.setProperty("--tint", o.tint);
-    $("#pimg").src = o.pin ? "media/" + o.pin : o.photo;
+    $("#pimg").src = o.pin ? "" + o.pin : o.photo;
     $("#pimg").className = (o.pin && /^px_/.test(o.pin)) ? "pxp" : "";
     if ($("#pcat")) { $("#pcat").textContent = o.pin ? "" : "من قسم " + (o.secName || ""); $("#pcat").style.display = o.pin ? "none" : "block"; }
     $("#pname").textContent = o.name;
@@ -436,7 +436,7 @@
   function renderRail(o) {
     var list = SECT[o.sec].items;
     $("#prail").innerHTML = list.map(function (x) {
-      var inner = x.pin ? '<img src="media/' + x.pin + '" alt="">' : "<b>" + esc(String(x.name).trim().charAt(0)) + "</b>";
+      var inner = x.pin ? '<img src="' + x.pin + '" alt="">' : "<b>" + esc(String(x.name).trim().charAt(0)) + "</b>";
       return '<button class="rt ' + (x.key === o.key ? "on" : "") + '" data-key="' + esc(x.key) + '">' + inner + "</button>";
     }).join("");
   }
@@ -542,7 +542,7 @@
       $("#clines").innerHTML = '<div class="cempty">لسه مفيش حاجة في الطلب.<br>اختار صنف ودوس «أضفه لطلبي».</div>';
       $("#cwa").classList.add("off");
       $("#ctotal").innerHTML = "0<small>ج.م</small>";
-      $("#cph").src = "media/g12.webp";
+      $("#cph").src = "g12.webp";
     } else {
       $("#clines").innerHTML = t.lines.map(function (l) {
         return '<div class="cline"><span class="cth"><img src="' + l.item.photo + '" alt=""></span><div class="cn">' + esc(l.item.name) +
