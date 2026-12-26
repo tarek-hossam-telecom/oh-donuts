@@ -328,15 +328,16 @@
 .sbar input{flex:1;border:0;background:none;font-size:19px;font-weight:700;color:var(--purple);font-family:inherit;outline:none}
 .sbar input::placeholder{color:rgba(43,10,74,.35);font-weight:600}
 .sbar button{font-size:16px;color:rgba(43,10,74,.5);width:26px;height:26px}
-#sres{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;padding:14px 12px}
-.sr{
+#odsres{display:flex;flex-wrap:wrap;gap:9px;padding:14px 12px}
+.osr{
   position:relative;border-radius:18px;overflow:hidden;padding:9px;aspect-ratio:3/4;
+  width:calc(50% - 5px);flex:0 0 auto;
   display:flex;flex-direction:column;text-align:right;
 }
-.sr .si{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
-.sr .si img{width:100%;height:100%;object-fit:contain}
-.sr b{font-size:12px;font-weight:800;color:var(--purple);line-height:1.15;margin-top:4px}
-.sr span{font-size:11px;font-weight:700;color:rgba(43,10,74,.6);margin-top:2px}
+.osr .si{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.osr .si img{width:100%;height:100%;object-fit:contain}
+.osr b{font-size:12px;font-weight:800;color:var(--purple);line-height:1.15;margin-top:4px}
+.osr span{font-size:11px;font-weight:700;color:rgba(43,10,74,.6);margin-top:2px}
 .sempty{padding:26px 20px;font-size:14px;opacity:.6;text-align:center;grid-column:1/-1}
 
 /* ---------- toast ---------- */
@@ -412,7 +413,8 @@ body:has(.shop-install.is-on) #vCart .pad{padding-top:calc(env(safe-area-inset-t
   #vCart .pad > *{width:100%}
   #vCart h2{font-size:64px}
   #vSearch .pad{padding-top:74px;max-width:900px;margin:0 auto}
-  #sres{grid-template-columns:repeat(4,1fr);padding:18px 30px}
+  #odsres{padding:18px 30px}
+  #odsres .osr{width:calc(25% - 7px)}
 }
 
 /* ---------- neutralise the host page's global class names inside the app ---------- */
@@ -431,3 +433,4 @@ body:has(.shop-install.is-on) #vCart .pad{padding-top:calc(env(safe-area-inset-t
   .gt.stagger{opacity:1;transform:none}
   .crow{opacity:1;transform:none}
 }
+

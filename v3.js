@@ -189,7 +189,7 @@
       '<div class="cbr" id="cbr"></div><div class="cfoot"><div class="big" id="ctotal"></div><div class="ph"><img id="cph" alt=""></div></div>' +
       '<a id="cwa" href="#">أكد الطلب على واتساب</a><div class="cnote" id="cnote"></div><a id="cback">رجوع للمنيو</a></div></section>' +
     '<section id="vSearch" class="v"><div class="pad"><div class="sbar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>' +
-      '<input id="odq" type="search" placeholder="دور على صنف…" autocomplete="off"><button id="sqx" aria-label="إغلاق">✕</button></div><div id="sres"></div></div></section>' +
+      '<input id="odq" type="search" placeholder="دور على صنف…" autocomplete="off"><button id="sqx" aria-label="إغلاق">✕</button></div><div id="odsres"></div></div></section>' +
     '<div id="odtoast"></div>';
   document.body.appendChild(app);
   document.body.appendChild(proxy);
@@ -591,15 +591,15 @@
       .replace(/\s+/g, " ").trim();
   }
   function renderSearch(q) {
-    var box = $("#sres");
+    var box = $("#odsres");
     var nq = norm(q);
     var list = !nq ? ITEMS.slice(0, 12) : ITEMS.filter(function (o) {
       return norm(o.name).indexOf(nq) >= 0 || norm(o.secName).indexOf(nq) >= 0;
     });
     if (!list.length) { box.innerHTML = '<div class="sempty">مفيش حاجة بالاسم ده. جرّب كلمة تانية.</div>'; return; }
     box.innerHTML = list.slice(0, 40).map(function (o) {
-      return '<button class="sr" data-key="' + esc(o.key) + '" style="background:' + o.tint + '">' +
-        '<span class="si">' + (o.photo ? '<img src="' + o.photo + '" alt="">' : '') + '</span>' +
+      return '<button class="osr" data-key="' + esc(o.key) + '" style="background:' + o.tint + '">' +
+        '<span class="si">' + ((o.pin || o.photo) ? '<img src="' + (o.pin || o.photo) + '" alt="">' : '') + '</span>' +
         "<b>" + esc(o.name) + "</b><span>" + (o.sizes.length > 1 ? "من " : "") + jm(o.sizes[0].price) + "</span></button>";
     }).join("");
   }
@@ -655,7 +655,7 @@
       if (o) openItem(o, tile);
       return;
     }
-    var sr = e.target.closest(".sr");
+    var sr = e.target.closest(".osr");
     if (sr) {
       var so = byKey[sr.dataset.key];
       if (so) { V.search.classList.remove("on"); app.classList.remove("haschips"); stack = [{ v: "home" }]; setProduct(so, 0); V.prod.classList.add("on"); cur = "prod"; }
