@@ -81,10 +81,15 @@
   transition:transform .22s var(--ease);
 }
 .ocard:active{transform:scale(.975)}
-.ocard .cn{font-size:18px;font-weight:800;color:var(--purple);line-height:1.1;letter-spacing:-.3px}
-.ocard .cc{font-size:11.5px;font-weight:600;color:rgba(43,10,74,.55);margin-top:3px}
-.ocard .cp{flex:1;display:flex;align-items:center;justify-content:center;margin:2px -6px 0}
-.ocard .cp img{width:126%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(43,10,74,.18))}
+.ocard{justify-content:flex-end;padding:0 0 14px}
+.ocard .cn{font-size:18px;font-weight:800;color:var(--purple);line-height:1.1;letter-spacing:-.3px;position:relative;z-index:2}
+.ocard .cc{font-size:11.5px;font-weight:600;color:rgba(43,10,74,.55);margin-top:3px;position:relative;z-index:2}
+.ocard .cp{position:absolute;inset:0;margin:0;overflow:hidden;border-radius:0;z-index:0}
+.ocard .cp img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.12)}
+.ocard:has(.cp img)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:54%;z-index:1;
+  background:linear-gradient(to top,rgba(38,8,64,.82) 10%,rgba(38,8,64,.34) 52%,rgba(38,8,64,0))}
+.ocard:has(.cp img) .cn{color:#fff;padding:0 14px}
+.ocard:has(.cp img) .cc{color:rgba(255,255,255,.88);padding:0 14px}
 
 #odhomefoot{padding:6px 16px calc(28px + env(safe-area-inset-bottom,0px));color:rgba(255,255,255,.75);font-size:12px}
 #odhomefoot .kv{display:flex;gap:8px;align-items:baseline;padding:3px 0}
@@ -113,15 +118,19 @@
 .gt:active{transform:scale(.96)}
 .gt{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:4px;padding:13px 13px 40px}
 .gt .gi{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;margin-top:4px}
-.gt:has(.pxp){aspect-ratio:auto}
+.gt{aspect-ratio:1/1.32}
+.gt:has(.pxp){aspect-ratio:1/1.32;padding:0 0 10px;overflow:hidden}
+.gt:has(.pxp) .gi:has(.pxp){order:-1;flex:1 1 auto;min-height:56%;width:100%;height:auto;aspect-ratio:auto;margin:0;align-self:stretch;overflow:hidden;border-radius:16px 16px 0 0}
+.gt:has(.pxp) .gi img.pxp{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none;transform:scale(1.5)}
+.gt:has(.pxp) .gn{flex:0 0 auto;padding:8px 12px 0;font-size:12.5px;line-height:1.22}
+.gt:has(.pxp) .gp{flex:0 0 auto;padding:0 12px 6px;font-size:11.5px}
+.gt:has(.pxp) .gplus{top:9px;bottom:auto;left:9px;width:28px;height:28px;background:#fff;color:var(--purple);box-shadow:0 4px 10px rgba(43,10,74,.25)}
 /* rhythm so a category of plain tiles still reads composed, not like a spreadsheet */
-.gt.feat{aspect-ratio:auto;min-height:118px;padding:15px 15px 44px}
-.gt.feat .gn{font-size:19px}
-.gt.feat .gp{font-size:13px}
-.gt.feat:has(.pxp) .gi:has(.pxp){width:78%}
-.gt:not(.feat):not(:has(.pxp)):nth-child(3n+1){aspect-ratio:1/1.3}
-.gt:not(.feat):not(:has(.pxp)):nth-child(4n+3){aspect-ratio:1/1.0}
-.gt:not(.feat):has(.pxp):nth-child(5n+2){aspect-ratio:1/1.3}
+.gt.feat{padding:13px 13px 44px}
+.gt.feat:has(.pxp){padding:0 0 12px}
+.gt.feat .gn{font-size:17px}
+.gt.feat .gp{font-size:12.5px}
+.gt.feat:has(.pxp) .gi:has(.pxp){width:100%}
 .gt .gi:has(.pxp){flex:0 0 auto;aspect-ratio:1;width:84%;align-self:center;margin:8px 0 2px}
 .gt .gi img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 5px 8px rgba(43,10,74,.13))}
 .gt .gi img.pxp{width:100%;height:100%;object-fit:cover;border-radius:50%;filter:none;box-shadow:0 4px 10px rgba(43,10,74,.16)}
@@ -158,6 +167,9 @@
 /* ---------- product ---------- */
 #vProd{background:var(--tint,#f6e3c8);color:var(--purple);overflow:hidden}
 #vProd .pbody{position:absolute;inset:0;display:flex;flex-direction:column}
+#vProd.nophoto .pphoto{flex:0 0 0;height:0;margin:0;padding:0;overflow:hidden}
+#vProd.nophoto .pcopy{justify-content:center;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+#vProd.nophoto #prail{display:none}
 #vProd .pphoto{
   position:relative; flex:0 0 50%; margin-top:calc(env(safe-area-inset-top,0px) + 74px);
   margin-left:58px; overflow:hidden; transform-origin:50% 50%;
@@ -249,9 +261,31 @@
 }
 .keep:active{transform:scale(.98)}
 
+
+/* small source photos are capped instead of blown up */
+#vProd .pphoto > img.lowres{max-width:min(84%,340px);max-height:min(70%,340px)}
+
+/* phone product: photo hugs its own size, copy centred, actions pinned to the bottom */
+@media (max-width:819px){
+  #vProd .pbody{justify-content:flex-start}
+  #vProd:not(.comp) .pphoto{flex:0 0 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+  #vProd:not(.comp) .pphoto > img{position:static;margin:0 auto;width:auto;height:auto;max-width:86%;max-height:36vh}
+  #vProd:not(.comp) .pphoto > img.pxp{width:min(100%,34vh);height:auto;max-height:none}
+  #vProd:not(.comp) .pcopy{flex:0 0 auto;justify-content:flex-start;padding-top:12px}
+  #vProd:not(.comp) .pacts{position:static;margin-top:14px}
+  #vProd.nophoto .pphoto{flex:0 0 auto;height:auto;overflow:visible;margin:calc(env(safe-area-inset-top,0px) + 78px) 0 0;padding:0}
+  #vProd.nophoto .pcat{position:static;display:block;text-align:right;padding:0 18px;bottom:auto}
+  #vProd.nophoto .pcopy{justify-content:flex-start;padding-top:8px;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+  #vProd.comp .pphoto{flex:1 1 auto;min-height:0}
+  #vProd.comp #players{flex:0 0 auto}
+  #vProd.comp .lay img{width:min(78%,38vh);height:auto;max-height:none}
+  #vProd.comp .lay[data-i="0"]{transform:translateY(-30%)}
+  #vProd.comp .lay[data-i="2"]{transform:translateY(30%)}
+}
+
 /* ---------- cart ---------- */
-#vCart{background:var(--pink);color:#fff}
-#vCart .pad{padding:calc(env(safe-area-inset-top,0px) + 86px) 16px calc(20px + env(safe-area-inset-bottom,0px));min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end}
+#vCart{background:transparent;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+#vCart .pad{padding:26px 18px calc(18px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;background:var(--pink);border-radius:26px 26px 0 0;box-shadow:0 -14px 40px rgba(43,10,74,.28);max-height:92dvh;overflow-y:auto}
 #vCart #clines{flex:0 1 auto;overflow-y:auto;scrollbar-width:none}
 #vCart #clines::-webkit-scrollbar{display:none}
 #vCart h2{font-size:clamp(34px,11vw,54px);font-weight:800;margin:6px 0 2px;letter-spacing:-1.5px;line-height:1}
@@ -334,8 +368,11 @@ body:has(.shop-install.is-on) #vCart .pad{padding-top:calc(env(safe-area-inset-t
   #odlogo b{font-size:17px}
   #vHome .pad{padding-top:70px}
   #vHome h1{font-size:46px;margin:8px 34px 18px}
-  #odcards{padding:0 30px 22px;gap:14px}
-  .ocard{flex:0 0 21%;max-width:none;height:min(64vh,520px);border-radius:26px;padding:16px 16px 0}
+  #vHome .pad{max-width:1500px;margin:0 auto}
+  #odcards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 40px 26px;gap:16px;overflow:visible}
+  .ocard{flex:none;max-width:none;width:auto;height:min(62vh,540px);border-radius:26px;padding:0 0 22px}
+  .ocard:has(.cp img) .cn{padding:0 22px;font-size:24px}
+  .ocard:has(.cp img) .cc{padding:4px 22px 0;font-size:13px}
   .ocard .cn{font-size:22px}
   .ocard .cc{font-size:13px}
   #odhomefoot{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;padding:10px 34px 30px}
@@ -344,17 +381,21 @@ body:has(.shop-install.is-on) #vCart .pad{padding-top:calc(env(safe-area-inset-t
   #odchips{top:66px;padding:2px 30px 10px;gap:18px}
   #vGrid .pad{padding-top:104px}
   .ghead{padding:0 30px 12px}
-  #ggrid{grid-template-columns:repeat(6,1fr);gap:10px;padding:0 30px 20px}
+  #ggrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:0 40px 24px}
+  #vGrid .pad{max-width:1500px;margin:0 auto}
+  .ghead{padding:0 40px 12px}
   .gt{border-radius:20px}
   .gt .gn{font-size:12px;bottom:18px}
   .gt .gp{font-size:11px}
   #gfoot{padding:14px 34px 40px;max-width:1100px}
-  #vProd .pbody{flex-direction:row;align-items:stretch}
-  #vProd .pphoto{flex:0 0 54%;height:100%;margin:0;padding:0;display:flex;align-items:center;justify-content:center}
-  #vProd .pphoto > img{position:static;max-width:80%;height:70%;width:auto;max-height:70%}
-  #vProd .pphoto > img.pxp{width:min(78%,54vh)}
-  #vProd .pcopy{flex:0 0 46%;padding:0 46px 0 30px;justify-content:center;max-width:none}
+  #vProd .pbody{flex-direction:row;align-items:center;justify-content:center;gap:64px;padding:76px 56px 40px}
+  #vProd .pphoto{flex:0 0 auto;width:min(46%,520px);height:min(52vh,460px);margin:0;padding:0;display:flex;align-items:center;justify-content:center}
+  #vProd .pphoto > img{position:static;max-width:100%;max-height:100%;width:auto;height:auto}
+  #vProd .pphoto > img.pxp{width:auto;height:100%;max-width:100%;max-height:100%;aspect-ratio:1}
+  #vProd .pcopy{flex:0 0 420px;padding:0;justify-content:center;max-width:420px}
   #vProd .pcopy > *{max-width:420px;width:100%}
+  #vProd.nophoto .pphoto{display:flex;visibility:hidden;flex:0 0 auto;width:min(46%,520px);height:min(52vh,460px);margin:0}
+  #vProd.nophoto .pcopy{flex:0 0 420px;margin:0}
   #pname{font-size:54px;line-height:1.02}
   #pdesc{font-size:15px;max-width:34ch}
   #pprice{margin-top:20px}
